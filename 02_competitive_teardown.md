@@ -50,7 +50,7 @@ Pay nothing until a manager approves. Then pay $2,201.27 to the account on file 
 
 ### Gemini: advance counted as an error
 
-![Gemini: advance counted as an error](gemini-advance.jpeg)
+![Gemini: advance counted as an error](assets/gemini-advance.jpeg)
 
 **Error:** Asks for a $1,443.69 correction, including the $1,000 advance. The advance was already paid and is not a billing error, so it could be counted twice.
 
