@@ -24,7 +24,7 @@ Compare the proposed review flow with the existing manual review flow using the 
 
 ## Ship-or-kill rule
 
-After a two-week shadow pilot with at least 100 independently audited invoices across at least 10 workspaces, move to Assisted Review only if the silent error rate is at most 1% and there are zero unflagged high-stakes errors. Otherwise, stop the rollout, fix the problems and repeat the pilot. If the minimum sample is not reached, extend measurement without advancing.
+After a two-week shadow pilot with at least 300 independently audited invoices across at least 10 workspaces, move to Assisted Review only if the silent error rate is at most 1% and there are zero unflagged high-stakes errors. Otherwise, stop the rollout, fix the problems and repeat the pilot. If the minimum sample is not reached, extend measurement without advancing.
 
 These are proposed decision thresholds. The static prototype stores demo decisions locally and does not collect production telemetry or demonstrate measured impact.
 
@@ -34,3 +34,15 @@ These are proposed decision thresholds. The static prototype stores demo decisio
 - Retention: 50% in Week 3 (the scenario implies 32% today).
 - Silent error rate: below 1% weekly.
 - Override rate: below 15% weekly in Assisted Review.
+
+## Staged rollout
+
+**Hypothesis:** Showing sources and "Needs check" flags will cut review time by at least 20% compared with manual review, without increasing errors.
+
+| Stage | What the AI does | Move forward when |
+|---|---|---|
+| Shadow | Suggests silently | The ship-or-kill rule above passes |
+| Assisted Review | Suggests, a human approves every invoice | Review time is at least 20% lower, with no unflagged high-stakes errors in 300 audited invoices |
+| Selective Auto-Approve | Approves only low-value, fully matched invoices | Keep random audits; return to Assisted Review after any high-stakes error |
+
+**Sample size:** if 300 independent invoices show zero errors, we can be about 95% confident the true error rate is below 1% (rule of three).
