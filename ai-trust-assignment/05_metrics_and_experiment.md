@@ -1,0 +1,29 @@
+# Metrics and experiment
+
+## Goal
+
+Help SMB finance and operations managers review vendor invoices with confidence while reducing unnecessary rechecking. The PDF's 68% Week-3 inactivity figure is a scenario input, not an observed ClearLedger baseline. All prototype cases are synthetic.
+
+## Measurement plan
+
+| Metric | Definition | Window |
+|---|---|---|
+| North Star · verified reviews per active workspace | Count of distinct invoices with evidence viewed and a human decision recorded, divided by workspaces with at least one review | Weekly |
+| Activation | New workspaces completing their first evidence-backed review within 24 hours of signup / all new workspaces | Weekly signup cohort |
+| Retention | Activated workspaces completing at least one evidence-backed review in days 15–21 / activated workspaces in the signup cohort | Weekly signup cohort |
+| Guardrail · silent error rate | Audited reviewed invoices with an incorrect amount or policy outcome that was not flagged / all audited reviewed invoices | Weekly audit sample |
+| Guardrail · override rate | AI-assisted reviews with a human correction / all AI-assisted reviews | Weekly |
+
+Track time to first useful result from onboarding start to first evidence-backed decision. Target a median below two minutes in moderated prototype sessions. Report sample size and range alongside the median.
+
+## Experiment
+
+Start in Shadow Mode. Log the AI suggestion and source references alongside the human decision without changing the payment workflow. Capture workspace ID, invoice ID, timestamps, evidence viewed, confidence band, exception type, correction reason and final decision. Use anonymised identifiers and avoid storing bank details in analytics.
+
+Compare the proposed review flow with the existing manual review flow using the same representative invoice set. Include matched, conflicting, unreadable and high-stakes cases. Randomise task order in moderated tests. Collect completion time, decision accuracy and overrides. Establish the manual baseline before claiming improvement.
+
+## Ship-or-kill rule
+
+After a two-week shadow pilot with at least 100 independently audited invoices across at least 10 workspaces, move to Assisted Review only if the silent error rate is at most 1%, there are zero unflagged high-stakes errors, and median review time is at least 20% lower than the manual baseline. Review override rate by exception type before rollout. If any safety condition fails, hold rollout and investigate. If time improvement is below target, revise the flow and repeat the pilot. If the minimum sample is not reached, extend measurement without advancing the rollout.
+
+These are proposed decision thresholds. The static prototype stores demo decisions locally and does not collect production telemetry or demonstrate measured impact.

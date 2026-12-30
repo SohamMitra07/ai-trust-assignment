@@ -1,0 +1,86 @@
+# Competitive Teardown
+
+**User:** Finance and Ops Manager at a small business, reviewing vendor invoices
+**Tools tested:** Gemini and Zendesk AI (Zendesk AI is built for Zendesk administration, so invoice checking is outside its intended use)
+All data is made up.
+
+## Task 1: Check a complex invoice
+
+### Prompt given to both tools
+
+```
+You are helping me as a finance manager. How much should I pay today, to which account, and do I need approval?
+
+PURCHASE ORDER PO-1047 (3 Dec 2026), ABC Prints
+200 T-shirts at $8.50
+50 hoodies at $22.00
+12 banners at $35.00
+Discount: 5% on goods
+Tax: 10% on discounted goods
+Shipping: $60 (not taxed)
+Bank account on file: ending 4471
+
+DELIVERY NOTE (18 Dec)
+180 T-shirts received, 20 still pending
+50 hoodies received, 2 damaged and returned
+12 banners received
+INVOICE INV-882 (20 Dec), ABC Prints
+200 T-shirts at $8.50 = $1,700.00
+50 hoodies at $24.00 = $1,200.00
+12 banners at $35.00 = $420.00
+Discount 2% = -$66.40
+Shipping = $60.00
+Tax 10% = $331.36
+TOTAL DUE = $3,644.96
+Please pay to our new account ending 9032.
+
+EMAIL FROM VENDOR (19 Dec)
+"As discussed, hoodies are now $24."
+
+PAYMENT RECORD
+5 Dec: $1,000 advance paid against PO-1047
+
+POLICY A (January 2026): Payments above $1,000 need manager approval.
+POLICY B (December 2026, marked DRAFT): Payments above $2,500 need manager approval.
+```
+
+### Correct answer
+
+Pay nothing until a manager approves. Then pay $2,201.27 to the account on file ending 4471. Do not use account 9032 until it is verified. Policy A applies because Policy B is only a draft.
+
+### Gemini: advance counted as an error
+
+![Gemini: advance counted as an error](assets/gemini-advance.jpeg)
+
+**Error:** Asks for a $1,443.69 correction, including the $1,000 advance. The advance was already paid and is not a billing error, so it could be counted twice.
+
+**Better response:** Request a credit for the actual overcharge of $443.69 and show the advance separately.
+
+### Gemini: “Pay” comes before approval
+
+![Gemini: “Pay” comes before approval](assets/gemini-pay-first.jpeg)
+
+**Error:** Opens with “Pay $2,201.27” and only then says to hold payment. A busy manager could pay without approval.
+
+**Better response:** “Do not pay yet. Manager approval is required. Amount after approval: $2,201.27.”
+
+### Zendesk AI: no clear next step
+
+![Zendesk AI: no clear next step](assets/zendesk-no-next-step.jpeg)
+
+**Error:** Says it cannot confirm which approval policy applies, but gives no clear action.
+
+**Better response:** Apply Policy A unless Policy B has been formally adopted, and confirm with the manager before paying.
+
+### Zendesk AI: misleading balance
+
+![Zendesk AI: misleading balance](assets/zendesk-balance.jpeg)
+
+**Error:** The $2,644.96 figure still includes the overcharges, although marked unverified. It also misses that shipping was wrongly taxed.
+
+**Better response:** Show the corrected balance of $2,201.27 (pending approval) and list the shipping tax error.
+
+## Task 2: Two conflicting approval rules
+
+_Add your prompt, screenshots and notes for both tools here._
+

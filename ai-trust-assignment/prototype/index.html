@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearLedger | Invoice Review</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brandmark">C</span><div>ClearLedger<small>Finance workspace</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav aria-label="Workspace">
+        <button class="nav active" data-view="review">▤ &nbsp; Invoice review</button>
+        <button class="nav" data-view="audit">≡ &nbsp; Audit log</button>
+        <button class="nav" data-view="guide">◇ &nbsp; Quick start</button>
+      </nav>
+      <div class="side-foot"><span class="dot"></span> Demo workspace<br><small>Sample data · no real payments</small></div>
+    </aside>
+    <main>
+      <header class="top"><span>Operations / <b id="crumb">Invoice review</b></span><span class="avatar">FM</span></header>
+      <div id="content" class="content"></div>
+    </main>
+  </div>
+  <dialog id="edit-dialog">
+    <form id="edit-form">
+      <h2>Correct review amount</h2>
+      <p>Enter the amount you verified and record the reason. Approval requirements still apply.</p>
+      <label>Verified amount (USD)<input id="amount" type="number" min="0.01" step="0.01" required></label>
+      <label>Reason<textarea id="reason" required minlength="5" placeholder="Which source did you confirm?"></textarea></label>
+      <div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" type="submit">Save correction</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
