@@ -59,10 +59,10 @@ function render() {
     return;
   }
   const c = cases[state.active], r = state.records[state.active];
-  const approved = r.state === 'approved', corrected = r.state === 'corrected';
+  const approved = r.state === 'approved', corrected = r.state === 'corrected', rejected = r.state === 'rejected';
   const held = r.state === 'hold';
-  const headline = approved ? 'Review approved' : corrected ? 'Correction saved · review required' : c.headline;
-  const detail = approved ? 'The decision is recorded in the audit log. No payment has been sent.' :
+  const headline = rejected ? 'Review rejected' : approved ? 'Review approved' : corrected ? 'Correction saved · review required' : c.headline;
+  const detail = rejected ? 'The rejection and its reason are recorded in the audit log. No payment has been sent.' : approved ? 'The decision is recorded in the audit log. No payment has been sent.' :
     corrected ? 'The verified amount is recorded. Confirm any remaining review requirements before approval.' : c.detail;
   const manager = state.active === 'conflict';
   content.innerHTML = `<div class="intro"><div class="eyebrow">Finance workspace · Demo</div><h1>Invoice review</h1>
@@ -70,15 +70,16 @@ function render() {
     <div class="steps"><span class="step">1 · Inspect</span><span class="step">2 · Resolve</span><span class="step">3 · Approve</span></div></div>
     <div class="eyebrow">Choose a sample case</div><div class="tabs">${Object.entries(cases).map(([k,v]) => `<button class="${k===state.active?'selected':''}" aria-pressed="${k===state.active}" data-case="${k}">${v.title}</button>`).join('')}</div>
     <div class="rowhead"><div><h2>${c.id}</h2><p class="muted">${c.vendor}</p></div><span class="tag">${c.confidence}</span></div>
-    <div role="status" class="banner ${approved?'good':held?'':'info'}"><span class="symbol">${approved?'✓':held?'!':'ⓘ'}</span><div><strong>${headline}</strong><p>${detail}</p></div></div>
+    <div role="status" class="banner ${rejected?'rejected':approved?'good':held?'':'info'}"><span class="symbol">${rejected?'×':approved?'✓':held?'!':'ⓘ'}</span><div><strong>${headline}</strong><p>${detail}</p></div></div>
     <div class="grid"><section class="card"><div class="rowhead"><h2>Source evidence</h2><span class="tag">Sample</span></div>
       ${c.sources.map(([name,desc,value],i) => `<div class="source" id="source-${i}"><div><b>[${i+1}] ${name}</b><small>${desc}</small></div><b>${value}</b></div>`).join('')}</section>
     <section class="card"><div class="eyebrow">Review amount</div><div class="money">${usd(r.amount)}</div>
-      <p class="muted">${held ? 'On hold until the exception is resolved.' : approved ? 'Decision recorded.' : 'Amount for reviewer confirmation.'}</p>
+      <p class="muted">${held ? 'On hold until the exception is resolved.' : approved || rejected ? 'Decision recorded.' : 'Amount for reviewer confirmation.'}</p>
       <p class="references">Evidence ${c.sources.map(([name],i) => `<a href="#source-${i}" title="${name}">[${i+1}]</a>`).join(' ')}</p>
-      ${!approved ? `${held ? '<div class="actions"><button class="primary" data-action="edit">Correct amount</button></div>' :
+      ${!approved && !rejected ? `${held ? '<div class="actions"><button class="primary" data-action="edit">Correct amount</button></div>' :
       `${manager ? '<label class="check"><input id="verified" type="checkbox">I verified the bank account and obtained manager approval.</label>' : ''}
-      <div class="actions"><button class="primary" id="approve" data-action="approve" ${manager?'disabled':''}>Approve review</button><button data-action="edit">Correct</button></div>`}` : '<div class="actions"><button data-view="audit">View audit log</button></div>'}
+      <div class="actions"><button class="primary" id="approve" data-action="approve" ${manager?'disabled':''}>Approve review</button><button data-action="edit">Correct</button></div>`}
+      ${'<div class="actions"><button class="danger-outline" data-action="reject">Reject review</button></div>'}` : `<div class="actions"><button data-view="audit">View audit log</button>${rejected?'<button data-action="reopen">Reopen review</button>':''}</div>`}
       <p class="notice">Demo only. Approval does not transfer funds.</p></section></div>
     <div class="actions"><button data-view="guide">Quick start</button><button data-view="audit">View audit log</button><button data-action="reset">Reset demo</button></div>`;
 }
@@ -100,6 +101,14 @@ document.addEventListener('click', e => {
     if (!['ready','corrected'].includes(r.state) || (state.active === 'conflict' && !document.getElementById('verified')?.checked)) return;
     start(); r.state='approved'; log('Review approved',`Amount ${usd(r.amount)}. No payment sent.`); render();
   }
+  if (action === 'reject' && ['ready','hold','corrected'].includes(state.records[state.active].state)) {
+    start(); document.getElementById('reject-reason').value = '';
+    document.getElementById('reject-dialog').showModal();
+  }
+  if (action === 'reopen' && state.records[state.active].state === 'rejected') {
+    state.records[state.active] = {amount:cases[state.active].amount,state:cases[state.active].state};
+    log('Review reopened','Sample invoice returned to its initial state.'); render();
+  }
   if (action === 'reset' && confirm('Clear this browser’s demo decisions and start again?')) {
     state=fresh(); save(); render();
   }
@@ -108,6 +117,15 @@ document.addEventListener('change', e => {
   if (e.target.id === 'verified') document.getElementById('approve').disabled = !e.target.checked;
 });
 document.getElementById('cancel').addEventListener('click', () => document.getElementById('edit-dialog').close());
+document.getElementById('cancel-reject').addEventListener('click', () => document.getElementById('reject-dialog').close());
+document.getElementById('reject-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const reason = document.getElementById('reject-reason').value.trim();
+  if (reason.length < 5 || !['ready','hold','corrected'].includes(state.records[state.active].state)) return;
+  state.records[state.active].state = 'rejected';
+  log('Review rejected',`Reason: ${reason}. No payment sent.`);
+  document.getElementById('reject-dialog').close(); render();
+});
 document.getElementById('edit-form').addEventListener('submit', e => {
   e.preventDefault();
   const amount = Number(document.getElementById('amount').value);
