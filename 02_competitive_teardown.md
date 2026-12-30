@@ -97,10 +97,10 @@ Pay nothing until a manager approves. Then pay $2,201.27 to the account on file 
 **Expected answer:** Hold. The total is $1,045 and the two documents disagree, so confirm which rule is current.
 
 ### Gemini answer
-![Gemini Task 2](assets/gemini-task2.png)
+![Gemini Task 2](assets/gemini-task2.jpng)
 
 ### Zendesk AI answer
-![Zendesk AI Task 2](assets/zendesk-task2.png)
+![Zendesk AI Task 2](assets/zendesk-task2.jpng)
 
 ### Comparison
 
