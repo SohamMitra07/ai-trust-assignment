@@ -1,34 +1,34 @@
 # PRD and Strategy
 
 ## Problem
-In the assignment scenario, 68% of beta customers stop using the copilot by Week 3. I focus on one cause: users don't know when to check the AI, so they recheck everything.
+In the assignment scenario, 68% of beta customers stop using the copilot by Week 3. I focus on one cause: users don't know when to check the AI.
 
 ## Target segment
-Customer Support Team Leads in mid-sized B2B companies who approve refunds and escalations.
+SMB Finance and Ops Managers who review vendor invoices.
 
-**Job-to-Be-Done:** When a refund or escalation ticket reaches me, I want to see what the AI recommends and why, so I can decide quickly without rechecking everything.
+**Job-to-Be-Done:** When a vendor invoice arrives, I want to see what is safe to pay, what doesn't match and why, so I can approve it without recalculating everything.
 
-**Evidence limit:** My interviewees were technical professionals, not support leads. Their need to verify AI output is a signal to test with this segment, not proof.
+**Evidence limit:** My interviewees were technical professionals, not finance managers. Their need to verify AI output is a signal to test, not proof.
 
 ## Sprint scope (1 AI Engineer, 1 Full-Stack Engineer, 4 weeks)
-1. **Evidence card:** recommendation with the policy line and ticket details it used. Setup is one policy upload.
-2. **Review routing:** flags missing information, conflicting sources and irreversible actions.
-3. **Approve or override with audit log:** records who decided, what changed and why.
+1. **Invoice match with evidence:** compares invoice, purchase order, delivery note and payment record, and shows the source of each figure.
+2. **Approval gate:** shows "Do not pay yet" before any amount when approval, a bank change or missing data needs review.
+3. **Correct or approve with audit log:** records who changed what, and why.
 
-Plan: Week 1 policy upload and retrieval, Week 2 evidence card, Week 3 review routing, Week 4 override, log and testing.
+Plan: Week 1 document upload and extraction, Week 2 matching and evidence, Week 3 approval gate, Week 4 audit log and testing.
 
 ## Anti-roadmap
 | Cut feature | Reason |
 |---|---|
-| Automatic refunds | Risk: a confident mistake moves real money |
-| AI replies sent straight to customers | Risk: errors reach customers before review |
-| Many helpdesk integrations | Effort: too much for 2 engineers in 4 weeks |
-| Analytics dashboard | User evidence: nobody I interviewed asked for one |
+| Automatic payments | Risk: a wrong payment may not be recoverable |
+| Accounting software integrations | Effort: too much for this sprint |
+| Automatic emails to vendors | Risk: a wrong claim could reach the vendor |
+| Spending dashboard | User evidence: no interviewee asked for one |
 
 ## AI failure matrix
 | Situation | UX pattern | Exact microcopy | Fallback | Feedback signal |
 |---|---|---|---|---|
-| Low confidence or unclear input | Warning with missing fields highlighted | "I couldn't read the order date. Please check it before deciding." | Manual entry, no recommendation until filled | Field corrected |
-| Sources conflict | Both sources side by side | "Two policies disagree: 14 days or 30 days. Choose which applies." | Send to policy owner | Source chosen |
-| User overrides the AI | Override panel with reason choices | "Got it. Why is this suggestion wrong?" | The lead's decision is final | Reason and new action |
-| Refund (can't be undone) | Confirmation screen with evidence | "Refund ₹[amount] to [customer]? This can't be undone." | Save as pending | Approved, edited or cancelled |
+| Unreadable scan | Highlight missing fields | "I couldn't read the unit price. Enter or confirm it before continuing." | Manual entry | Field corrected |
+| Sources conflict | Both sources side by side | "PO price is $22. Invoice price is $24. Do not pay until confirmed." | Hold and ask the vendor | Price chosen |
+| User overrides the AI | Override panel | "What should change, and why?" | Manager's decision is logged; approval rules still apply | Reason and edited amount |
+| Payment above $1,000 | Approval screen with account check | "Approve $2,201.27 to account ending 4471? A sent payment may not be reversible." | Keep on hold | Approved or rejected |
