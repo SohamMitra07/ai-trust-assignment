@@ -26,13 +26,41 @@
 - Everything has to be double-checked.
 - Rerunning prompts costs more tokens.
 
-## Person 2
-(to be added)
+## Person 2: MLOps Engineer
 
-## Person 3
-(to be added)
+**Task:** Daily monitoring of ML models on GCP.
+
+**Exact quotes:**
+- "The monitoring part is the most repetitive process been doing everyday"
+- "to login to GCP account and check logs all through the process is time consuming"
+- "it provided random white paper which is not even on authorized websites."
+- "every supported links provided for response , should be verified by human."
+
+**Pain points:**
+- Alert emails cut off long error messages.
+- Checking logs takes a long time.
+- AI cited unauthorised sources until guardrails were added.
+
+## Person 3: Backend developer
+
+**Task:** APIs and databases, often debugging API issues.
+
+**Exact quotes:**
+- "Debugging errors that involve multiple services takes the most time."
+- "It saves time but isn't always accurate."
+- "I tested it, noticed the wrong output"
+- "I always double-check API responses, database queries and authentication logic."
+
+**Pain points:**
+- Debugging across services is slow.
+- AI code and queries can be wrong.
 
 ## Assumptions Invalidated
+
+| What I believed | What I found | How it changed my direction |
+|---|---|---|
+| People who use AI heavily would mostly trust its output. | P1: "Everything; since AI hallucination is real" | Make answers easy to check, not only fast to generate. |
+| The biggest delay would be producing answers or code. | P2: "to login to GCP account and check logs all through the process is time consuming" | Bring the evidence, such as the full error log, into one place. |
 
 | What I believed | What I found | How it changed my direction |
 |---|---|---|
