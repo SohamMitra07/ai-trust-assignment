@@ -26,6 +26,8 @@
 - Everything has to be double-checked.
 - Rerunning prompts costs more tokens.
 
+Interviewed in a call of about 12 minutes. No names recorded.
+
 ## Person 2: MLOps Engineer
 
 **Task:** Daily monitoring of ML models on GCP.
@@ -41,9 +43,9 @@
 - Checking logs takes a long time.
 - AI cited unauthorised sources until guardrails were added.
 
-## Person 3: Software Developer (C#, .NET, SQL Server)
+Interviewed in a call of about 16 minutes. No names recorded.
 
-Answers received in writing.
+## Person 3: Software Developer (C#, .NET, SQL Server)
 
 **Task:** Investigating application issues and debugging data problems.
 
@@ -57,6 +59,8 @@ Answers received in writing.
 - Tracing old, poorly documented code takes time.
 - AI lacks the application's business context.
 - AI-written SQL can look right but miss edge cases.
+
+Interviewed in a call of about 13 minutes. No names recorded.
 
 ## Assumptions Invalidated
 
