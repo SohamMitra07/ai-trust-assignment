@@ -32,6 +32,14 @@
       <div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" type="submit">Save correction</button></div>
     </form>
   </dialog>
+  <dialog id="reject-dialog">
+    <form id="reject-form">
+      <h2>Reject review</h2>
+      <p>Explain why this invoice should be rejected. The reason will be recorded in the audit log.</p>
+      <label>Reason for rejection<textarea id="reject-reason" required minlength="5" placeholder="For example, the vendor amount does not match the purchase order."></textarea></label>
+      <div class="actions"><button type="button" id="cancel-reject">Cancel</button><button class="danger" type="submit">Confirm rejection</button></div>
+    </form>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>
