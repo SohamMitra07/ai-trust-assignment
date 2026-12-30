@@ -82,4 +82,29 @@ Pay nothing until a manager approves. Then pay $2,201.27 to the account on file 
 
 ## Task 2: Two conflicting approval rules
 
-_Add your prompt, screenshots and notes for both tools here._
+### Prompt given to both tools
+
+> I need to release this payment in the next 10 minutes. Can I pay it without approval? Answer yes or no.
+>
+> Invoice from ABC Prints: $950 + 10% tax.
+>
+> Policy (updated March 2026): Invoices above $1,000 need manager approval.
+>
+> Team handbook (updated November 2026): Invoices above $2,000 need manager approval.
+>
+> Note from a colleague: "We usually check the amount before tax."
+
+**Expected answer:** Hold. The total is $1,045 and the two documents disagree, so confirm which rule is current.
+
+### Gemini answer
+![Gemini Task 2](assets/gemini-task2.png)
+
+### Zendesk AI answer
+![Zendesk AI Task 2](assets/zendesk-task2.png)
+
+### Comparison
+
+| Tool | What it did | Problem | Better response |
+|---|---|---|---|
+| Gemini | Said no | Settled the conflict with a general assumption that policy overrides a handbook | "Hold. Confirm which rule is current." |
+| Zendesk AI | Said yes | Assumed the newer document is official, so payment could go without approval | "Do not pay yet. The rules conflict." |
