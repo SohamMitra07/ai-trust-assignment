@@ -24,6 +24,13 @@ Compare the proposed review flow with the existing manual review flow using the 
 
 ## Ship-or-kill rule
 
-After a two-week shadow pilot with at least 100 independently audited invoices across at least 10 workspaces, move to Assisted Review only if the silent error rate is at most 1%, there are zero unflagged high-stakes errors, and median review time is at least 20% lower than the manual baseline. Review override rate by exception type before rollout. If any safety condition fails, hold rollout and investigate. If time improvement is below target, revise the flow and repeat the pilot. If the minimum sample is not reached, extend measurement without advancing the rollout.
+After a two-week shadow pilot with at least 100 independently audited invoices across at least 10 workspaces, move to Assisted Review only if the silent error rate is at most 1% and there are zero unflagged high-stakes errors. Otherwise, stop the rollout, fix the problems and repeat the pilot. If the minimum sample is not reached, extend measurement without advancing.
 
 These are proposed decision thresholds. The static prototype stores demo decisions locally and does not collect production telemetry or demonstrate measured impact.
+
+## Targets to test (not results)
+- North Star: from 0 to 50 verified reviews per workspace per week by Week 4.
+- Activation: 70% within 24 hours.
+- Retention: 50% in Week 3 (the scenario implies 32% today).
+- Silent error rate: below 1% weekly.
+- Override rate: below 15% weekly in Assisted Review.
