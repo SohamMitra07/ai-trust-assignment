@@ -59,10 +59,6 @@
 
 | What I believed | What I found | How it changed my direction |
 |---|---|---|
-| People who use AI heavily would mostly trust its output. | P1: "Everything; since AI hallucination is real" | Make answers easy to check, not only fast to generate. |
-| The biggest delay would be producing answers or code. | P2: "to login to GCP account and check logs all through the process is time consuming" | Bring the evidence, such as the full error log, into one place. |
-
-| What I believed | What I found | How it changed my direction |
-|---|---|---|
-| (after all 3 interviews) | | |
-| (after all 3 interviews) | | |
+| People who use AI heavily would mostly trust its output. | P1 uses AI heavily but checks it all: "Everything; since AI hallucination is real" | Make answers easy to check, not only fast to generate. |
+| The biggest delay would be producing answers or code. | P2 loses time finding the actual error: "to login to GCP account and check logs all through the process is time consuming" | Bring the evidence, such as the full error log, into one place. |
+| Developers could use AI-generated code with little testing. | P3 caught a wrong SQL query by testing it: "I tested it, noticed the wrong output" | Show how to verify an answer, with tests and documentation links. |
