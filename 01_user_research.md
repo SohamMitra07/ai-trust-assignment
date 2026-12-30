@@ -41,19 +41,22 @@
 - Checking logs takes a long time.
 - AI cited unauthorised sources until guardrails were added.
 
-## Person 3: Backend developer
+## Person 3: Software Developer (C#, .NET, SQL Server)
 
-**Task:** APIs and databases, often debugging API issues.
+Answers received in writing.
+
+**Task:** Investigating application issues and debugging data problems.
 
 **Exact quotes:**
-- "Debugging errors that involve multiple services takes the most time."
-- "It saves time but isn't always accurate."
-- "I tested it, noticed the wrong output"
-- "I always double-check API responses, database queries and authentication logic."
+- "Understanding an existing codebase is probably the most time-consuming part"
+- "the suggestions aren't always accurate"
+- "something can compile successfully and still produce incorrect results."
+- "give me a way to independently verify it."
 
 **Pain points:**
-- Debugging across services is slow.
-- AI code and queries can be wrong.
+- Tracing old, poorly documented code takes time.
+- AI lacks the application's business context.
+- AI-written SQL can look right but miss edge cases.
 
 ## Assumptions Invalidated
 
@@ -61,4 +64,4 @@
 |---|---|---|
 | People who use AI heavily would mostly trust its output. | P1 uses AI heavily but checks it all: "Everything; since AI hallucination is real" | Make answers easy to check, not only fast to generate. |
 | The biggest delay would be producing answers or code. | P2 loses time finding the actual error: "to login to GCP account and check logs all through the process is time consuming" | Bring the evidence, such as the full error log, into one place. |
-| Developers could use AI-generated code with little testing. | P3 caught a wrong SQL query by testing it: "I tested it, noticed the wrong output" | Show how to verify an answer, with tests and documentation links. |
+| Developers could use AI-generated code with little testing. | P3 says AI-written code still needs checking: "something can compile successfully and still produce incorrect results." | Give users a way to verify an answer before acting on it. |
