@@ -7,7 +7,7 @@ Product Intern take-home assignment for the Week-3 AI Trust Cliff scenario. Clea
 - [01 · User research](01_user_research.md)
 - [02 · Competitive teardown](02_competitive_teardown.md)
 - [03 · PRD and strategy](03_prd_and_strategy.md)
-- [Part D · Clickable prototype](prototype/index.html)
+- [Part D · Clickable prototype]([prototype/index.html](https://ai-trust-assignment.vercel.app/prototype/))
 - [05 · Metrics and experiment](05_metrics_and_experiment.md)
 
 ## Run the prototype
