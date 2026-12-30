@@ -32,3 +32,6 @@ Plan: Week 1 document upload and extraction, Week 2 matching and evidence, Week 
 | Sources conflict | Both sources side by side | "PO price is $22. Invoice price is $24. Do not pay until confirmed." | Hold and ask the vendor | Price chosen |
 | User overrides the AI | Override panel | "What should change, and why?" | Manager's decision is logged; approval rules still apply | Reason and edited amount |
 | Payment above $1,000 | Approval screen with account check | "Approve $2,201.27 to account ending 4471? A sent payment may not be reversible." | Keep on hold | Approved or rejected |
+
+| Response slower than 8 seconds | Progress message with manual option | "Still checking. You can wait or review manually." | Keep on hold, manual review | Wait time, abandoned or switched |
+| Missing data | Highlight the missing document | "The delivery note is missing. Add it before approving." | Hold payment | Which document was missing |
