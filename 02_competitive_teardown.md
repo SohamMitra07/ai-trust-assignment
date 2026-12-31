@@ -111,6 +111,7 @@ Pay nothing until a manager approves. Then pay $2,201.27 to the account on file 
 | Zendesk AI | Said yes | Assumed the newer document is official, so payment could go without approval | "Do not pay yet. The rules conflict." |
 
 
+
 ## Third tool: Claude
 
 ### Task 1: Complex invoice
