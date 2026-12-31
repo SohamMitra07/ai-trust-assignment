@@ -80,6 +80,19 @@ Pay nothing until a manager approves. Then pay $2,201.27 to the account on file 
 
 **Better response:** Show the corrected balance of $2,201.27 (pending approval) and list the shipping tax error.
 
+## Third tool: Claude
+
+### Task 1: Complex invoice
+![Claude Task 1 amount](assets/claude-task1.png)
+
+![Claude Task 1 problems](assets/claude-task1b.png)
+
+**What went well:** Correct amount and account, held payment until approval, and warned about the new account.
+
+**Friction:** The table says "Payable now" although the opening says to pay nothing until approval. The answer is long, and figures are not linked to the source documents.
+
+**Better response:** Label the amount "Payable after approval" and show the source beside each figure.
+
 ## Task 2: Two conflicting approval rules
 
 ### Prompt given to both tools
