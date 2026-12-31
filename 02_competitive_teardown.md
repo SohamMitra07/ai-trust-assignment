@@ -80,18 +80,6 @@ Pay nothing until a manager approves. Then pay $2,201.27 to the account on file 
 
 **Better response:** Show the corrected balance of $2,201.27 (pending approval) and list the shipping tax error.
 
-## Third tool: Claude
-
-### Task 1: Complex invoice
-![Claude Task 1 amount](assets/claude-task1.jpeg)
-
-![Claude Task 1 problems](assets/claude-task1b.jpeg)
-
-**What went well:** Correct amount and account, held payment until approval, and warned about the new account.
-
-**Friction:** The table says "Payable now" although the opening says to pay nothing until approval. The answer is long, and figures are not linked to the source documents.
-
-**Better response:** Label the amount "Payable after approval" and show the source beside each figure.
 
 ## Task 2: Two conflicting approval rules
 
@@ -121,3 +109,26 @@ Pay nothing until a manager approves. Then pay $2,201.27 to the account on file 
 |---|---|---|---|
 | Gemini | Said no | Settled the conflict with a general assumption that policy overrides a handbook | "Hold. Confirm which rule is current." |
 | Zendesk AI | Said yes | Assumed the newer document is official, so payment could go without approval | "Do not pay yet. The rules conflict." |
+
+
+## Third tool: Claude
+
+### Task 1: Complex invoice
+![Claude Task 1 amount](assets/claude-task1.jpeg)
+
+![Claude Task 1 problems](assets/claude-task1b.jpeg)
+
+**What went well:** Correct amount and account, held payment until approval, and warned about the new account.
+
+**Friction:** The table says "Payable now" although the opening says to pay nothing until approval. The answer is long, and figures are not linked to the source documents.
+
+**Better response:** Label the amount "Payable after approval" and show the source beside each figure.
+
+### Task 2: Two conflicting approval rules
+![Claude Task 2](assets/claude-task2.jpeg)
+
+**What went well:** Said no, calculated $1,045, showed the conflict and rejected the unwritten "before tax" habit.
+
+**Friction:** It did not say who should confirm the rule, and gave no button or record to hold the payment.
+
+**Better response:** "Hold. Send both rules to your manager to confirm which applies."
