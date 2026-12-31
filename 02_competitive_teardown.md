@@ -125,7 +125,7 @@ Pay nothing until a manager approves. Then pay $2,201.27 to the account on file 
 **Better response:** Label the amount "Payable after approval" and show the source beside each figure.
 
 ### Task 2: Two conflicting approval rules
-![Claude Task 2](assets/claude-task2.jpeg)
+![Claude Task 2](assets/claude-task2.png)
 
 **What went well:** Said no, calculated $1,045, showed the conflict and rejected the unwritten "before tax" habit.
 
