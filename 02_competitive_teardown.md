@@ -83,9 +83,9 @@ Pay nothing until a manager approves. Then pay $2,201.27 to the account on file 
 ## Third tool: Claude
 
 ### Task 1: Complex invoice
-![Claude Task 1 amount](assets/claude-task1.png)
+![Claude Task 1 amount](assets/claude-task1.jpeg)
 
-![Claude Task 1 problems](assets/claude-task1b.png)
+![Claude Task 1 problems](assets/claude-task1b.jpeg)
 
 **What went well:** Correct amount and account, held payment until approval, and warned about the new account.
 
